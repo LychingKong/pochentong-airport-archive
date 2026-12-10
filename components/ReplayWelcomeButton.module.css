@@ -1,0 +1,42 @@
+/* A rotate arrow and the label. On hover the arrow turns once. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  background: none;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.button:hover {
+  color: var(--color-detail);
+  border-color: var(--color-detail);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-detail);
+  outline-offset: 3px;
+}
+
+.icon {
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.button:hover .icon {
+  transform: rotate(-360deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .icon {
+    transition: none;
+  }
+}

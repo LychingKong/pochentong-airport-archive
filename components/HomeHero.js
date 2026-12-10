@@ -7,6 +7,7 @@ import HeroTitle from "./HeroTitle";
 import styles from "./HomeHero.module.css";
 import { useLanguage } from "./LanguageProvider";
 import PlaneIllustration from "./PlaneIllustration";
+import ReplayWelcomeButton from "./ReplayWelcomeButton";
 
 // Glide down to the collection instead of jumping. It still stops below
 // the sticky header (scroll-margin-top on #collection in page.module.css).
@@ -47,6 +48,10 @@ export default function HomeHero({ collection, entries }) {
             <HeroSky />
           </div>
           <PlaneIllustration className={styles.plane} />
+        </div>
+
+        <div className={styles.replay}>
+          <ReplayWelcomeButton />
         </div>
 
         <div className={styles.notch}>

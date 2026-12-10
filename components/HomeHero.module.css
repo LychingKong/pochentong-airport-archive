@@ -117,6 +117,14 @@
   transform: translateX(-50%);
 }
 
+/* Replay-the-welcome button, under the plane's bottom-right corner. */
+.replay {
+  position: absolute;
+  right: 24px;
+  bottom: 16px;
+  z-index: 2;
+}
+
 /* ---------- bottom-left notch ---------- */
 
 /* Painted in the page color so it looks cut out of the panel. */
@@ -337,5 +345,10 @@
   .featured {
     position: static;
     width: 100%;
+  }
+
+  .replay {
+    position: static;
+    align-self: flex-end;
   }
 }
