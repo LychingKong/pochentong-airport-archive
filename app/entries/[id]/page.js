@@ -3,11 +3,8 @@ import { notFound } from "next/navigation";
 
 import collection from "../../../collection.config.js";
 import BackLink from "../../../components/BackLink";
-import EntryDetail from "../../../components/EntryDetail";
-import EntryGallery from "../../../components/EntryGallery";
-import EntryHeader from "../../../components/EntryHeader";
+import BoardingPass from "../../../components/BoardingPass";
 import EntryOwnerActions from "../../../components/EntryOwnerActions";
-import EntryPlacard from "../../../components/EntryPlacard";
 import EntryReviewNote from "../../../components/EntryReviewNote";
 import Header from "../../../components/Header";
 import { createClient } from "../../../lib/supabase/server";
@@ -119,8 +116,8 @@ export default async function EntryPage({ params }) {
         ? dbEntries[0].review_note
         : null;
 
-    // Laid out as an exhibit: title, the photo full width, then the museum
-    // label beside the story (stacked on tablets and phones).
+    // Laid out as a two-sided boarding pass: the ticket on the front, the
+    // story on the back (components/BoardingPass.js).
     return (
       <main className={styles.page}>
         <Header />
@@ -132,14 +129,7 @@ export default async function EntryPage({ params }) {
         {ownerNote ? <EntryReviewNote id={entry.id} note={ownerNote} /> : null}
 
         <article>
-          <EntryHeader entry={entry} />
-          <EntryGallery images={entry.images} title={entry.title} />
-          <div className={styles.body}>
-            <div className={styles.side}>
-              <EntryPlacard entry={entry} />
-            </div>
-            <EntryDetail entry={entry} />
-          </div>
+          <BoardingPass entry={entry} />
         </article>
 
         <nav className={styles.closing} data-reveal>

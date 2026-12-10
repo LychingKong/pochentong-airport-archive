@@ -1,6 +1,6 @@
-/* Entry page layout: page width, the back/owner row, the label + story
-   columns and the closing link. The exhibit pieces style themselves in
-   components/EntryExhibit.module.css. Width and padding match the homepage
+/* Entry page layout: page width, the back/owner row and the closing link.
+   The boarding pass styles itself (components/BoardingPass.module.css and
+   BoardingPassFlip.module.css). Width and padding match the homepage
    (app/page.module.css). */
 
 .page {
@@ -32,37 +32,10 @@
   margin-bottom: 0;
 }
 
-/* Desktop: a narrow label column that stays in view beside the story. */
-.body {
-  display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-  gap: clamp(40px, 6vw, 80px);
-  align-items: start;
-  margin-top: clamp(40px, 6vw, 64px);
-}
-
-/* Sticks below the floating header (about 73px tall). */
-.side {
-  position: sticky;
-  top: 100px;
-}
-
 .closing {
   display: flex;
   justify-content: center;
   margin-top: clamp(56px, 8vw, 96px);
   padding-top: 28px;
   border-top: 1px solid var(--color-line);
-}
-
-/* Tablets and phones: the label sits above the story. */
-@media (max-width: 900px) {
-  .body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(28px, 5vw, 40px);
-  }
-
-  .side {
-    position: static;
-  }
 }
