@@ -7,7 +7,10 @@ import BoardingPass from "../../../components/BoardingPass";
 import EntryOwnerActions from "../../../components/EntryOwnerActions";
 import EntryReviewNote from "../../../components/EntryReviewNote";
 import Header from "../../../components/Header";
+import { languageAlternates } from "../../../lib/localePath";
+import { serverLanguage } from "../../../lib/serverLanguage";
 import { createClient } from "../../../lib/supabase/server";
+import { collectionText } from "../../../lib/translations";
 import styles from "./page.module.css";
 
 function formatDate(isoDate) {
@@ -75,23 +78,31 @@ export async function generateMetadata({ params }) {
     }
 
     const entry = transformEntry(dbEntries[0]);
-    const title = `${entry.title} — ${collection.name}`;
+    // In Khmer at a "/km" address, falling back to English if empty.
+    const language = await serverLanguage();
+    const km = language === "km" ? entry.translations.km : {};
+    const siteName =
+      language === "km" ? collectionText.km.name : collection.name;
+    const heading = km.title || entry.title;
+    const description = km.description || entry.description;
+    const title = `${heading} — ${siteName}`;
     // Shared links show the entry's own photo, or else the site's logo.
     const image = entry.images[0] || "/opengraph-image.jpg";
     return {
       title,
-      description: entry.description,
+      description,
+      alternates: languageAlternates(`/entries/${id}`, language),
       openGraph: {
         type: "article",
-        siteName: collection.name,
+        siteName,
         title,
-        description: entry.description,
-        images: [{ url: image, alt: entry.title }],
+        description,
+        images: [{ url: image, alt: heading }],
       },
       twitter: {
         card: "summary_large_image",
         title,
-        description: entry.description,
+        description,
         images: [image],
       },
     };

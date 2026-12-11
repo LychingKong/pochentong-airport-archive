@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { localePath } from "../lib/localePath";
 import motion from "./EntryCard.module.css";
 
 export default function EntryCard({
@@ -10,6 +11,7 @@ export default function EntryCard({
   date,
   image,
   untitledLabel = "Untitled entry",
+  language,
 }) {
   const imgSrc = image && image.length > 0 ? image : "/placeholder-image.png";
 
@@ -43,7 +45,11 @@ export default function EntryCard({
   };
 
   return (
-    <Link href={`/entries/${id}`} className={motion.card} data-reveal>
+    <Link
+      href={localePath(`/entries/${id}`, language)}
+      className={motion.card}
+      data-reveal
+    >
       <div style={styles.collage} className={motion.collage}>
         <div style={echo} className={motion.echoBack} aria-hidden="true" />
         <div style={echo} className={motion.echoMid} aria-hidden="true" />

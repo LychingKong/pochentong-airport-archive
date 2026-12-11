@@ -61,6 +61,7 @@ export default function ArchiveGrid({ entries }) {
               date={getLocalizedEntryField(entry, "date", language)}
               image={entry.images && entry.images[0] ? entry.images[0] : ""}
               untitledLabel={t.untitledEntry}
+              language={language}
             />
           ))}
         </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { localePath } from "../lib/localePath";
 import styles from "./BackLink.module.css";
 import { useLanguage } from "./LanguageProvider";
 
@@ -9,11 +10,15 @@ import { useLanguage } from "./LanguageProvider";
 // every page. A page may pass a className to change only its spacing.
 // data-direction="back": going home plays no page-change animation.
 export default function BackLink({ className }) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const classes = className ? `${styles.back} ${className}` : styles.back;
 
   return (
-    <Link href="/" className={classes} data-direction="back">
+    <Link
+      href={localePath("/", language)}
+      className={classes}
+      data-direction="back"
+    >
       {t.backToHome}
     </Link>
   );

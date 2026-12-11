@@ -6,24 +6,35 @@ import LanguageProvider from "../components/LanguageProvider";
 import PageTransition from "../components/PageTransition";
 import ScrollReveal from "../components/ScrollReveal";
 import WelcomeScreen from "../components/WelcomeScreen";
+import { serverLanguage } from "../lib/serverLanguage";
 import { SITE_URL } from "../lib/siteUrl";
+import { collectionText, uiText } from "../lib/translations";
 
 import "./theme.css";
 
 // The favicon (icon.png, apple-icon.png) and share image
 // (opengraph-image.jpg) are files in app/ that Next.js picks up by name.
-export const metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: `${collection.name} — Khmer Living Archive`,
-  description: collection.description,
-  openGraph: {
-    type: "website",
-    siteName: collection.name,
-    title: `${collection.name} — Khmer Living Archive`,
-    description: collection.description,
-  },
-  twitter: { card: "summary_large_image" },
-};
+export async function generateMetadata() {
+  const language = await serverLanguage();
+  const { name, description } =
+    language === "km" ? collectionText.km : collection;
+  // The English kicker is written in capitals, too loud for a tab title.
+  const archive = language === "km" ? uiText.km.kicker : "Khmer Living Archive";
+  const title = `${name} — ${archive}`;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      siteName: name,
+      locale: language === "km" ? "km_KH" : "en_US",
+      title,
+      description,
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
 
 const kantumruy = Kantumruy_Pro({
   subsets: ["khmer", "latin"],
@@ -82,11 +93,13 @@ setTimeout(function () {
 }, 4000);
 `;
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const language = await serverLanguage();
+
   return (
     // The script above may add data-theme before React loads; that's expected.
     <html
-      lang="en"
+      lang={language}
       suppressHydrationWarning
       className={`${schoolbell.variable} ${poppins.variable} ${baloo.variable} ${kantumruy.variable}`}
     >
@@ -109,7 +122,7 @@ export default function RootLayout({ children }) {
         <noscript>
           <style>{"[data-welcome-overlay]{display:none!important}"}</style>
         </noscript>
-        <LanguageProvider>
+        <LanguageProvider initialLanguage={language}>
           {children}
           <ScrollReveal />
           <PageTransition />

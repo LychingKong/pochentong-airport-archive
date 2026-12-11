@@ -1,4 +1,6 @@
 import HomeContent from "../components/HomeContent";
+import { languageAlternates } from "../lib/localePath";
+import { serverLanguage } from "../lib/serverLanguage";
 import { createClient } from "../lib/supabase/server";
 
 function formatDate(isoDate) {
@@ -35,6 +37,10 @@ function transformEntry(dbEntry) {
       },
     },
   };
+}
+
+export async function generateMetadata() {
+  return { alternates: languageAlternates("/", await serverLanguage()) };
 }
 
 // The published entries are loaded here, on the server, so the page arrives

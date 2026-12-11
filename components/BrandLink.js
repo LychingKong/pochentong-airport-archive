@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import collection from "../collection.config.js";
+import { localePath } from "../lib/localePath";
 import { collectionText } from "../lib/translations";
 import styles from "./Header.module.css";
 import { useLanguage } from "./LanguageProvider";
@@ -14,7 +15,11 @@ export default function BrandLink() {
   const name = language === "km" ? collectionText.km.name : collection.name;
 
   return (
-    <Link href="/" className={styles.brand} data-direction="back">
+    <Link
+      href={localePath("/", language)}
+      className={styles.brand}
+      data-direction="back"
+    >
       <LogoMark className={styles.logo} />
       <span className={styles.brandName}>{name}</span>
     </Link>

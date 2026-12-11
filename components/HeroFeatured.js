@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { localePath } from "../lib/localePath";
 import { getLocalizedEntryField } from "../lib/translations";
 import styles from "./HomeHero.module.css";
 import { useLanguage } from "./LanguageProvider";
@@ -14,7 +15,10 @@ export default function HeroFeatured({ entry }) {
   const image = entry.images?.[0] || "/placeholder-image.png";
 
   return (
-    <Link href={`/entries/${entry.id}`} className={styles.featured}>
+    <Link
+      href={localePath(`/entries/${entry.id}`, language)}
+      className={styles.featured}
+    >
       <img src={image} alt="" className={styles.featuredImg} />
       <span className={styles.featuredText}>
         <span className={styles.featuredTitle}>{title || t.untitledEntry}</span>
