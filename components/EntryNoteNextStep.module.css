@@ -44,15 +44,11 @@
   text-decoration: none;
   background-color: var(--color-detail);
   border-radius: 999px;
-  box-shadow: 0 8px 18px rgba(232, 100, 30, 0.28);
-  transition:
-    transform 160ms ease,
-    box-shadow 160ms ease;
+  transition: transform 160ms ease;
 }
 
 .edit:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(232, 100, 30, 0.36);
 }
 
 .edit:focus-visible {

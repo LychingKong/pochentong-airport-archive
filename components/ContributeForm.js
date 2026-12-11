@@ -1,6 +1,7 @@
 "use client";
 
 import { useContributeForm } from "../lib/useContributeForm";
+import { useMachineTranslate } from "../lib/useMachineTranslate";
 import styles from "./ContributeForm.module.css";
 import ContributeHero from "./ContributeHero";
 import ContributeSuccess from "./ContributeSuccess";
@@ -9,6 +10,7 @@ import FormSection from "./FormSection";
 import PassBand from "./PassBand";
 import PassStub from "./PassStub";
 import SubmitTakeoff from "./SubmitTakeoff";
+import TranslateBar from "./TranslateBar";
 
 // The contribute/edit form as a boarding pass: a navy band on top, the
 // text fields in the main part (English and Khmer side by side; the story
@@ -25,6 +27,13 @@ const SECTIONS = [
 // Pass `entry` to edit an existing entry; leave it out on /contribute.
 export default function ContributeForm({ entry }) {
   const form = useContributeForm(entry);
+  const translator = useMachineTranslate(form.values, form.updateField);
+
+  // Typing in a field means the contributor has checked it.
+  function handleChange(name, value) {
+    form.updateField(name, value);
+    translator.unmark(name);
+  }
 
   // Only after the server confirmed a new entry was saved: the takeoff
   // plays once over the confirmation, then fades away.
@@ -44,6 +53,7 @@ export default function ContributeForm({ entry }) {
         <PassBand />
         <div className={styles.passBody}>
           <div className={styles.passMain}>
+            <TranslateBar translator={translator} disabled={form.saving} />
             {SECTIONS.map(({ id, required, rows }, index) => (
               <FormSection
                 key={id}
@@ -57,10 +67,11 @@ export default function ContributeForm({ entry }) {
                     name={name}
                     section={id}
                     value={form.values[name]}
-                    onChange={form.updateField}
+                    onChange={handleChange}
                     error={form.errors[name]}
                     rows={rows}
-                    disabled={form.saving}
+                    disabled={form.saving || Boolean(translator.busy)}
+                    machine={translator.marked.has(name)}
                   />
                 ))}
               </FormSection>

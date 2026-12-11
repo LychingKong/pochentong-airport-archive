@@ -6,7 +6,10 @@ import { fieldUsage, limitFieldInput } from "../lib/entryValidation";
 import { fieldPlaceholders, formatFieldError } from "../lib/translations";
 import styles from "./ContributeForm.module.css";
 import { useLanguage } from "./LanguageProvider";
+import translateStyles from "./TranslateBar.module.css";
 
+// `machine`: the text was filled by machine translation and not yet
+// edited, so a badge asks the contributor to check it.
 export default function FormField({
   name,
   section,
@@ -15,6 +18,7 @@ export default function FormField({
   error,
   rows,
   disabled,
+  machine,
 }) {
   const { t } = useLanguage();
   const isKhmer = name.endsWith("_km");
@@ -72,6 +76,9 @@ export default function FormField({
       ) : (
         <input {...inputProps} type="text" />
       )}
+      {machine && value ? (
+        <span className={translateStyles.badge}>{t.translate.badge}</span>
+      ) : null}
       {limitNote ? (
         <p className={styles.limitNote} role="status">
           {limitNote}
