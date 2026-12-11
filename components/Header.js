@@ -41,6 +41,7 @@ export default function Header() {
     await supabase.auth.signOut();
     setUser(null);
     router.push("/");
+    router.refresh(); // drop pages remembered from before
   };
 
   // Phones only: the ☰ menu panel. Escape closes it.

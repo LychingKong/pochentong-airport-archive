@@ -47,6 +47,7 @@ export default function LoginPage() {
       }
 
       router.push("/");
+      router.refresh(); // drop pages remembered from before
     } catch {
       setError(t.invalidEmailOrPassword);
       setLoading(false);
