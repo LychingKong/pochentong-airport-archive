@@ -76,6 +76,8 @@ export async function generateMetadata({ params }) {
 
     const entry = transformEntry(dbEntries[0]);
     const title = `${entry.title} — ${collection.name}`;
+    // Shared links show the entry's own photo, or else the site's logo.
+    const image = entry.images[0] || "/opengraph-image.jpg";
     return {
       title,
       description: entry.description,
@@ -84,9 +86,13 @@ export async function generateMetadata({ params }) {
         siteName: collection.name,
         title,
         description: entry.description,
-        // A page-level openGraph replaces the inherited one, so re-add the
-        // shared logo image (app/opengraph-image.jpg).
-        images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
+        images: [{ url: image, alt: entry.title }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description: entry.description,
+        images: [image],
       },
     };
   } catch {

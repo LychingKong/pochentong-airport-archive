@@ -12,7 +12,8 @@ export default function WelcomeTitle({ name }) {
 
   return (
     <>
-      <h1 className={styles.name}>
+      {/* Not an <h1>: the page underneath has its own. */}
+      <div className={styles.name}>
         {language === "km"
           ? collectionText.km.welcomeLines.map((line) => (
               <span key={line} className={styles.nameLine}>
@@ -20,7 +21,7 @@ export default function WelcomeTitle({ name }) {
               </span>
             ))
           : name}
-      </h1>
+      </div>
       <p className={styles.tagline}>{t.welcomeTagline}</p>
     </>
   );

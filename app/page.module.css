@@ -1,4 +1,4 @@
-/* Homepage layout: page width, loading message and footer. The hero,
+/* Homepage layout: page width and footer. The hero,
    the curator/source tiles (ArchiveCredits) and the collection grid style
    themselves in their own CSS files under components/. */
 
@@ -27,19 +27,6 @@
   .collection {
     scroll-margin-top: 128px;
   }
-}
-
-/* ---------- loading ---------- */
-
-.loading {
-  margin: 0;
-  padding: clamp(40px, 6vw, 64px) 24px;
-  font-size: 15px;
-  text-align: center;
-  color: var(--color-muted);
-  background-color: var(--color-surface-tint);
-  border: 1px dashed var(--color-line-strong);
-  border-radius: var(--radius-lg);
 }
 
 /* ---------- footer ---------- */

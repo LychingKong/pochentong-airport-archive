@@ -6,12 +6,14 @@ import LanguageProvider from "../components/LanguageProvider";
 import PageTransition from "../components/PageTransition";
 import ScrollReveal from "../components/ScrollReveal";
 import WelcomeScreen from "../components/WelcomeScreen";
+import { SITE_URL } from "../lib/siteUrl";
 
 import "./theme.css";
 
 // The favicon (icon.png, apple-icon.png) and share image
 // (opengraph-image.jpg) are files in app/ that Next.js picks up by name.
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: `${collection.name} — Khmer Living Archive`,
   description: collection.description,
   openGraph: {
