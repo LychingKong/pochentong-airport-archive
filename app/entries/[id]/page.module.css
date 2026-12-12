@@ -1,6 +1,6 @@
 /* Entry page layout: page width, the back/owner row and the closing link.
    The boarding pass styles itself (components/BoardingPass.module.css and
-   BoardingPassFlip.module.css). Width and padding match the homepage
+   BoardingPassStory.module.css). Width and padding match the homepage
    (app/page.module.css). */
 
 .page {

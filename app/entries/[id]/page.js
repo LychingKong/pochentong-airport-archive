@@ -59,6 +59,24 @@ const loadEntryRows = cache(async (id) => {
   return error ? null : data;
 });
 
+// The entry's flight number: its place among the published entries,
+// oldest first, as "KH-001". Entries added at the same moment are put in
+// a fixed order by id, so each gets its own number. Not yet published: no
+// number ("KH-–––").
+async function loadFlightNumber(row) {
+  if (row.status !== "published") return "KH-–––";
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("entries")
+    .select("id")
+    .eq("status", "published")
+    .order("created_at", { ascending: true })
+    .order("id", { ascending: true });
+  const place = error ? -1 : data.findIndex((entry) => entry.id === row.id);
+  if (place < 0) return "KH-–––";
+  return `KH-${String(place + 1).padStart(3, "0")}`;
+}
+
 async function loadCurrentUser() {
   const supabase = await createClient();
   const {
@@ -126,6 +144,7 @@ export default async function EntryPage({ params }) {
     }
 
     const entry = transformEntry(dbEntries[0]);
+    entry.flightNumber = await loadFlightNumber(dbEntries[0]);
     const isOwner = Boolean(user) && user.id === dbEntries[0].owner;
     // The reviewer's note on a returned entry, shown to its owner only.
     const ownerNote =

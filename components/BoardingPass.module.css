@@ -12,7 +12,7 @@
   --stub: clamp(200px, 20%, 230px);
   position: relative;
   display: grid;
-  grid-template-columns: minmax(220px, 30%) minmax(0, 1fr) var(--stub);
+  grid-template-columns: minmax(260px, 34%) minmax(0, 1fr) var(--stub);
   grid-template-rows: auto 1fr;
   overflow: hidden;
   background-color: var(--color-surface);
@@ -154,31 +154,62 @@
 
 /* ---------- photo (EntryGallery inside the pass) ---------- */
 
-.photo {
-  position: relative;
-  min-height: 320px;
+/* The left column (BoardingPassSide): photo, then title, description
+   and tags, on the same cream as the stub. */
+.side {
+  min-width: 0;
+  padding: var(--pad);
+  background-color: var(--color-surface-tint);
+  border-right: 1px solid var(--color-line);
 }
 
-/* EntryGallery's figure fills the column; its frame (the button) loses
-   the rounded "stage" look it has on its own. */
+/* The photo sits on the pass like a printed photo clipped to it: shown
+   at its own shape (never cropped, no blurred fill), with a white border
+   and a soft shadow. */
+.photo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(22px, 3vw, 30px);
+}
+
 .photo figure {
-  position: absolute;
-  inset: 0;
+  max-width: 100%;
 }
 
 .photo figure > button {
-  height: 100%;
+  width: auto;
+  max-width: 100%;
   aspect-ratio: auto;
   max-height: none;
-  border-radius: 0;
-  box-shadow: none;
+  padding: 8px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(18, 21, 28, 0.08),
+    0 14px 30px -12px rgba(18, 21, 28, 0.35);
+}
+
+.photo figure > button::before {
+  display: none;
+}
+
+.photo figure > button img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 70vh;
+  border-radius: 8px;
 }
 
 /* ---------- ticket (with BoardingPassRoute) ---------- */
 
 /* A faint plane printed in the corner, like a ticket's security pattern. */
+/* A column, so the story (BoardingPassStory) can fill the space left
+   under the route and details. */
 .main {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: var(--pad);
 }
@@ -290,7 +321,7 @@
 
 .title {
   margin: 0;
-  font-size: clamp(30px, 3.4vw, 44px);
+  font-size: clamp(26px, 2.5vw, 32px);
   line-height: 1.15;
   color: var(--color-accent);
 }
@@ -313,13 +344,13 @@
 .explain {
   max-width: 36em;
   margin: clamp(14px, 2vw, 20px) 0 0;
-  font-size: clamp(15.5px, 1.4vw, 17px);
+  font-size: 15.5px;
   line-height: 1.65;
   color: var(--color-text-soft);
 }
 
 :global(html[lang="km"]) .title {
-  font-size: clamp(26px, 3vw, 38px);
+  font-size: clamp(23px, 2.2vw, 28px);
   line-height: 1.6;
 }
 
@@ -349,11 +380,6 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-line-strong);
   border-radius: 999px;
-}
-
-/* "Read the story" (BoardingPassTurn) under the tags. */
-.turnRow {
-  margin-top: clamp(20px, 3vw, 28px);
 }
 
 /* ---------- tear-off stub (BoardingPassStub) ---------- */
@@ -483,9 +509,9 @@
     display: none;
   }
 
-  .photo {
-    min-height: 0;
-    aspect-ratio: 16 / 9;
+  .side {
+    border-right: none;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .stub {
@@ -522,10 +548,6 @@
 }
 
 @media (max-width: 640px) {
-  .photo {
-    aspect-ratio: 4 / 3;
-  }
-
   .stamp {
     width: 126px;
     height: 80px;

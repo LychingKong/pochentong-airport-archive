@@ -1,66 +1,52 @@
 "use client";
 
-import { useRef, useState } from "react";
-
 import { getLocalizedEntryField } from "../lib/translations";
-import BoardingPassBack from "./BoardingPassBack";
-import styles from "./BoardingPassFlip.module.css";
-import BoardingPassFront from "./BoardingPassFront";
+import styles from "./BoardingPass.module.css";
+import BoardingPassHeader from "./BoardingPassHeader";
+import BoardingPassRoute from "./BoardingPassRoute";
+import BoardingPassSide from "./BoardingPassSide";
+import BoardingPassStory from "./BoardingPassStory";
+import BoardingPassStub from "./BoardingPassStub";
 import { useLanguage } from "./LanguageProvider";
 
-// The entry as a two-sided boarding pass: the ticket on the front, the
-// story on the back. "Read the story" turns the card over (a 3D flip; a
-// plain swap with reduced motion). The hidden side is inert, so it can't
-// be tabbed into or read aloud, and focus moves to the side in view.
-// With no story the description goes on the back; with neither, the pass
-// has no back.
+// The entry as a boarding pass, in the same style as the /review pass: a
+// navy strip, then three columns. Left: the photo with the title,
+// description and tags under it (BoardingPassSide). Middle: the route,
+// passenger details and the story (BoardingPassStory). Right: a tear-off
+// stub. Empty fields are left out rather than shown blank.
 export default function BoardingPass({ entry }) {
-  const { language } = useLanguage();
-  const [flipped, setFlipped] = useState(false);
-  const flipper = useRef(null);
-  const frontFocus = useRef(null);
-  const backFocus = useRef(null);
-  const story =
-    getLocalizedEntryField(entry, "story", language) ||
-    getLocalizedEntryField(entry, "description", language);
+  const { language, t } = useLanguage();
+  const field = (name) => getLocalizedEntryField(entry, name, language);
 
-  function turn(toBack) {
-    setFlipped(toBack);
-    // Next frame: the side turning into view is no longer inert by then.
-    // No focus ring for mouse users (it appears once they press Tab).
-    requestAnimationFrame(() =>
-      (toBack ? backFocus : frontFocus).current?.focus({
-        preventScroll: true,
-        focusVisible: false,
-      }),
-    );
-    // If the card's top is off screen (button pressed at the bottom of a
-    // tall pass), bring it back in view, below the floating header.
-    const top = flipper.current.getBoundingClientRect().top;
-    if (top < 0) window.scrollBy({ top: top - 100, behavior: "smooth" });
-  }
+  const date = field("date");
+  const contributor = field("contributor");
+  const story = field("story");
+  // The order it was published in, e.g. "KH-001" (app/entries/[id]/page.js).
+  const code = entry.flightNumber;
+  const details = [
+    [t.exhibit.passenger, contributor],
+    [t.exhibit.date, date],
+    [t.exhibit.flight, code],
+  ].filter(([, value]) => value);
 
   return (
-    <div ref={flipper} className={styles.flipper} data-reveal>
-      <div className={`${styles.card} ${flipped ? styles.flipped : ""}`}>
-        <div className={styles.faceFront} inert={flipped}>
-          <BoardingPassFront
-            entry={entry}
-            onTurn={story ? () => turn(true) : null}
-            turnRef={frontFocus}
-          />
-        </div>
+    <article className={styles.pass} data-reveal>
+      <BoardingPassHeader />
+      <BoardingPassSide
+        images={entry.images}
+        title={field("title")}
+        description={field("description")}
+        tags={field("tags")}
+      />
+
+      <div className={styles.main}>
+        <BoardingPassRoute details={details} />
         {story ? (
-          <div className={styles.faceBack} inert={!flipped}>
-            <BoardingPassBack
-              entry={entry}
-              story={story}
-              onTurn={() => turn(false)}
-              focusRef={backFocus}
-            />
-          </div>
+          <BoardingPassStory story={story} contributor={contributor} />
         ) : null}
       </div>
-    </div>
+
+      <BoardingPassStub code={code} date={date} />
+    </article>
   );
 }
